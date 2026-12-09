@@ -55,6 +55,7 @@ const formHref = (lang === 'en' ? '/en' : '') + `/free/${slug}`;
       <header class="ready-top frame">
         <a class="ready-logo" href="/" aria-label="The Open Sky home">
           <img class={`ready-logo-img`} src={lang === 'ru' ? '/brand/logo-ru-brown.webp' : '/brand/logo-en-brown.webp'} width="900" height={lang === 'ru' ? 372 : 395} alt={T.brandName} decoding="async" />
+          <span class="ready-brand"><span class="ready-brand__sub">{T.by}</span><span class="ready-brand__sub">{T.tagline}</span></span>
         </a>
       </header>
 
@@ -177,11 +178,14 @@ const formHref = (lang === 'en' ? '/en' : '') + `/free/${slug}`;
   /* Emblem icon (own glow) + white text — legible against the photo hero */
   .ready-logo {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 9px;
     text-decoration: none;
   }
   .ready-logo-img { display: block; width: 200px; height: auto; }
+  .ready-brand { display: grid; gap: 4px; margin-top: 8px; }
+  .ready-brand__sub { font-family: var(--ready-sans); font-size: 8px; font-weight: 600; letter-spacing: .2em; color: rgba(71, 53, 31, .82); }
   .ready-top__by {
     font-family: var(--ready-sans);
     font-size: 9px;

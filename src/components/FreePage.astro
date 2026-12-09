@@ -42,6 +42,7 @@ const copy = {
       <header class="guide-top frame">
         <a class="guide-logo" href="/" aria-label="The Open Sky home">
           <img class={`guide-logo-img`} src={lang === 'ru' ? '/brand/logo-ru-brown.webp' : '/brand/logo-en-brown.webp'} width="900" height={lang === 'ru' ? 372 : 395} alt={copy.brandName} decoding="async" />
+          <span class="guide-brand"><span class="guide-brand__sub">{copy.by}</span><span class="guide-brand__sub">{copy.tagline}</span></span>
         </a>
           {lang === 'ru'
             ? <a class="guide-top__by" href="/en/free" style="padding:10px 12px; margin-right:-12px; text-decoration:none;">EN</a>
@@ -111,11 +112,14 @@ const copy = {
   /* Emblem icon (own glow) + white text — legible against the photo hero */
   .guide-logo {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 9px;
     text-decoration: none;
   }
   .guide-logo-img { display: block; width: 200px; height: auto; }
+  .guide-brand { display: grid; gap: 4px; margin-top: 8px; }
+  .guide-brand__sub { font-family: var(--guide-sans); font-size: 8px; font-weight: 600; letter-spacing: .2em; color: rgba(71, 53, 31, .82); }
   .guide-top__by {
     font-family: var(--guide-sans);
     font-size: 9px;
