@@ -1,12 +1,18 @@
 ---
 ---
 
+<div class="nav__logo-wrap frame">
+  <a href="/" class="nav__logo" aria-label="The Open Sky — home">
+    <img class="nav__logo-img" src="/brand/logo-en-white.webp" width="900" height="395" alt="The Open Sky" decoding="async" />
+  </a>
+</div>
+
 <header class="nav" id="site-nav">
   <div class="nav__inner frame">
 
-    <a href="/" class="nav__logo" aria-label="The Open Sky — home">
-      <img class="nav__logo-img" src="/brand/logo-en-white.webp" width="900" height="395" alt="The Open Sky" decoding="async" />
-    </a>
+    <span class="nav__logo nav__logo--spacer" aria-hidden="true">
+      <img class="nav__logo-img" src="/brand/logo-en-white.webp" width="900" height="395" alt="" decoding="async" />
+    </span>
 
     <nav class="nav__links" aria-label="Primary">
       <a href="/retreats"   class="nav__link">Live Retreats</a>
@@ -154,6 +160,14 @@
 
   /* Wordmark — emblem icon (transparent, own glow) + white text, so both
      stay legible on any photo behind them */
+  .nav__logo-wrap {
+    position: absolute;
+    top: 26px; left: 0; right: 0;
+    z-index: 101;
+    pointer-events: none;
+  }
+  .nav__logo-wrap .nav__logo { pointer-events: auto; display: inline-flex; }
+  .nav__logo--spacer { visibility: hidden; }
   .nav__logo {
     display: flex;
     align-items: center;
